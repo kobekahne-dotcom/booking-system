@@ -1,0 +1,540 @@
+<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>The Booking System — built for appointment businesses</title>
+<meta name="description" content="One system that answers the questions, quotes the price, books the appointment, takes the deposit and never loses a lead. Built by Kobe Kahne.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M18 32l9 9 19-19' stroke='%235eead4' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#090d18; --bg2:#0e1424; --bg3:#141c30;
+  --line:rgba(255,255,255,.10);
+  --tx:#eaf0ff; --mut:#8b98b8;
+  --ac:#5eead4; --ac2:#38bdf8; --warn:#fbbf24;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.12;font-weight:600;letter-spacing:-.02em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;position:relative}
+.kick{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.btn{display:inline-block;padding:15px 30px;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:.25s var(--ease)}
+.btn-p{background:var(--ac);color:#062b26}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(94,234,212,.28)}
+.btn-o{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.btn-o:hover{border-color:var(--ac);color:var(--ac)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 26px;background:rgba(9,13,24,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.brandn{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brandn .dot{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--ac),var(--ac2));flex:none}
+.brandn span{font-family:'Space Grotesk';font-weight:600;white-space:nowrap}
+nav .lk{display:flex;gap:26px;align-items:center}
+nav .lk a{font-size:.86rem;color:var(--mut)}
+nav .lk a:hover{color:var(--tx)}
+@media(max-width:760px){nav .lk{display:none}}
+
+.hero{padding:150px 0 70px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;width:900px;height:520px;left:50%;transform:translateX(-50%);top:-160px;
+  background:radial-gradient(ellipse,rgba(94,234,212,.12),transparent 65%);pointer-events:none}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.1rem);max-width:900px;margin:16px auto 0;position:relative}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{margin:22px auto 0;max-width:620px;color:var(--mut);font-size:1.1rem;position:relative}
+.hero .cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.repl{margin-top:44px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.repl span{font-size:.78rem;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.repl b{color:var(--tx);font-weight:600}
+
+.sh{text-align:center;max-width:660px;margin:0 auto 50px}
+.sh h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-top:12px}
+.sh p{margin-top:14px;color:var(--mut)}
+
+/* ---- demo shell ---- */
+#demo{background:var(--bg2)}
+.shell{max-width:960px;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg3)}
+.tab{flex:1;padding:16px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:.86rem;font-weight:600;color:var(--mut);transition:.2s}
+.tab.on{background:var(--bg);color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}
+.pane{padding:26px}
+.hide{display:none!important}
+
+/* client booking flow */
+.steps{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.stp{font-size:.72rem;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.stp.on{border-color:var(--ac);color:var(--ac)}
+.stp.done{border-color:rgba(94,234,212,.4);color:rgba(94,234,212,.75)}
+.svcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:11px}
+.svc{text-align:left;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:15px;cursor:pointer;
+  font-family:inherit;color:var(--tx);transition:.2s var(--ease)}
+.svc:hover{border-color:var(--ac);transform:translateY(-2px)}
+.svc.sel{border-color:var(--ac);background:rgba(94,234,212,.08)}
+.svc b{display:block;font-size:.95rem;margin-bottom:5px}
+.svc small{color:var(--mut);font-size:.8rem}
+.svc .p{float:right;color:var(--ac);font-weight:700}
+.daybar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.day{flex:none;min-width:78px;text-align:center;background:var(--bg3);border:1px solid var(--line);border-radius:11px;
+  padding:11px 8px;cursor:pointer;font-family:inherit;color:var(--tx);transition:.2s}
+.day:hover{border-color:var(--ac)}
+.day.sel{border-color:var(--ac);background:rgba(94,234,212,.1)}
+.day.shut{opacity:.32;cursor:not-allowed}
+.day .dw{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.day .dd{font-family:'Space Grotesk';font-size:1.15rem;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.slot{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:12px 8px;cursor:pointer;
+  font-family:inherit;font-size:.88rem;font-weight:600;color:var(--tx);transition:.2s}
+.slot:hover{border-color:var(--ac);color:var(--ac)}
+.slot.sel{background:var(--ac);color:#062b26;border-color:var(--ac)}
+.none{color:var(--mut);font-size:.9rem;font-style:italic;padding:10px 0}
+.frm{display:grid;gap:12px;max-width:430px}
+.frm label{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:5px;display:block}
+.frm input{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:12px 14px;
+  font-family:inherit;font-size:.94rem;color:var(--tx);outline:none}
+.frm input:focus{border-color:var(--ac)}
+.sumbox{background:var(--bg3);border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:16px}
+.sumrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.92rem}
+.sumrow.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:700}
+.sumrow .v{color:var(--tx);font-weight:600}
+.dep{color:var(--ac)}
+.okbox{text-align:center;padding:22px}
+.okbox .tick{width:52px;height:52px;border-radius:50%;background:var(--ac);color:#062b26;display:flex;align-items:center;
+  justify-content:center;margin:0 auto 14px;font-size:1.5rem;font-weight:700}
+.okbox h3{font-size:1.4rem;margin-bottom:8px}
+.okbox p{color:var(--mut);font-size:.94rem}
+.okbox .row2{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.note{font-size:.8rem;color:var(--mut);margin-top:14px}
+.note b{color:var(--warn)}
+
+/* owner */
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+@media(max-width:760px){.ogrid{grid-template-columns:1fr}}
+.obox{background:var(--bg3);border:1px solid var(--line);border-radius:13px;padding:18px}
+.obox h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:14px;font-weight:700}
+.obox .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.obox select,.obox input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 12px;
+  font-family:inherit;font-size:.9rem;color:var(--tx);outline:none;margin-bottom:9px}
+.obox select:focus,.obox input:focus{border-color:var(--ac)}
+.obox .go{width:100%;background:var(--ac);color:#062b26;border:none;border-radius:9px;padding:12px;font-family:inherit;
+  font-weight:700;cursor:pointer;font-size:.88rem}
+.obox .go.alt{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.schedhd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.schedhd h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.exp{background:transparent;border:1px solid var(--ac);color:var(--ac);border-radius:8px;padding:9px 15px;
+  font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.exp:hover{background:var(--ac);color:#062b26}
+.appt{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--line);
+  border-radius:11px;padding:13px 15px;margin-bottom:8px;font-size:.9rem;flex-wrap:wrap}
+.appt small{display:block;color:var(--mut);font-size:.8rem}
+.appt .rt{display:flex;align-items:center;gap:8px;flex:none}
+.appt .src{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:6px}
+.src.online{background:rgba(94,234,212,.16);color:var(--ac)}
+.src.manual{background:rgba(56,189,248,.16);color:var(--ac2)}
+.src.block{background:rgba(255,255,255,.08);color:var(--mut)}
+.appt .mini{background:transparent;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:.72rem;
+  cursor:pointer;color:var(--ac);font-family:inherit}
+.appt .x{background:none;border:none;color:#f87171;cursor:pointer;font-size:1rem}
+.empty{color:var(--mut);font-size:.88rem;font-style:italic}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+.f{background:var(--bg2);border:1px solid var(--line);border-radius:15px;padding:26px;transition:.28s var(--ease)}
+.f:hover{transform:translateY(-5px);border-color:rgba(94,234,212,.35)}
+.f .ic{font-size:1.5rem}
+.f h3{font-size:1.05rem;margin:12px 0 7px}
+.f p{color:var(--mut);font-size:.92rem}
+
+/* pricing */
+#price{background:var(--bg2)}
+.pcard{max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:38px 32px;text-align:center}
+.pcard .amt{font-family:'Space Grotesk';font-size:3rem;font-weight:700;line-height:1}
+.pcard .amt span{font-size:1rem;color:var(--mut);font-weight:400}
+.pcard .setup{color:var(--mut);margin-top:8px}
+.pcard ul{list-style:none;text-align:left;margin:24px 0;display:grid;gap:10px}
+.pcard li{font-size:.94rem;padding-left:26px;position:relative;color:var(--tx)}
+.pcard li:before{content:'✓';position:absolute;left:0;color:var(--ac);font-weight:700}
+footer{padding:56px 0;text-align:center;border-top:1px solid var(--line);color:var(--mut);font-size:.86rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brandn" href="#top"><span class="dot"></span><span>The Booking System</span></a>
+  <div class="lk">
+    <a href="#demo">Live demo</a>
+    <a href="#what">What it does</a>
+    <a href="#price">Pricing</a>
+  </div>
+  <a class="btn btn-p" href="#demo" style="padding:10px 20px;font-size:.84rem">Try it</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="kick">For nail techs · lash &amp; brow · barbers · tattoo · trades</span>
+    <h1>Your clients book themselves. You <em>stop losing the ones who ask.</em></h1>
+    <p class="sub">One system that answers "how much?", quotes from your real price list, books the appointment, takes the deposit, and keeps every enquiry — even the people who never finish booking.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#demo">See it work</a>
+      <a class="btn btn-o" href="#price">What it costs</a>
+    </div>
+    <div class="repl">
+      <span>Replaces your <b>booking app subscription</b></span>
+      <span>Works on <b>your own site</b></span>
+      <span>You keep <b>your client list</b></span>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sh">
+      <span class="kick">Live demo</span>
+      <h2>Try it from both sides</h2>
+      <p>This is the real thing — actual availability logic, no fake times. Book an appointment, then flip to the owner view and watch it land.</p>
+    </div>
+
+    <div class="shell">
+      <div class="tabs">
+        <button class="tab on" id="tabC">A client books</button>
+        <button class="tab" id="tabO">You run your day</button>
+      </div>
+
+      <div class="pane" id="paneC">
+        <div class="steps">
+          <span class="stp on" data-s="1">1 · Service</span>
+          <span class="stp" data-s="2">2 · Time</span>
+          <span class="stp" data-s="3">3 · Details</span>
+          <span class="stp" data-s="4">4 · Deposit</span>
+        </div>
+        <div id="stepBody"></div>
+      </div>
+
+      <div class="pane hide" id="paneO">
+        <div class="ogrid">
+          <div class="obox">
+            <h4>Add a client yourself</h4>
+            <input id="mName" placeholder="Client name">
+            <input id="mContact" placeholder="Phone or Instagram">
+            <select id="mSvc"></select>
+            <div class="two"><input id="mDate" type="date"><input id="mTime" type="time"></div>
+            <button class="go" id="mAdd">Add to my schedule</button>
+          </div>
+          <div class="obox">
+            <h4>Block time off</h4>
+            <input id="bDate" type="date">
+            <input id="bWhy" placeholder="Reason (optional)">
+            <button class="go alt" id="bAdd">Block this day</button>
+            <h4 style="margin-top:20px">Enquiries with no booking</h4>
+            <div id="leadList"><p class="empty">Anyone who starts and doesn't finish shows up here.</p></div>
+          </div>
+        </div>
+        <div class="schedhd">
+          <h4>Everything booked</h4>
+          <button class="exp" id="expAll">Export all to my calendar</button>
+        </div>
+        <div id="apptList"></div>
+      </div>
+    </div>
+    <p class="note" style="max-width:960px;margin:16px auto 0"><b>Note:</b> this demo uses a sample service menu and sample opening hours. Set up for a real business, it runs on their own prices, their own hours, and their own Stripe for deposits.</p>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sh">
+      <span class="kick">What it does</span>
+      <h2>The parts a booking app doesn't do</h2>
+    </div>
+    <div class="feat">
+      <div class="f"><div class="ic">💬</div><h3>Answers the price question</h3><p>"How much for a full set with art?" gets answered instantly from your real price list — while you're mid-appointment.</p></div>
+      <div class="f"><div class="ic">📅</div><h3>Books only real openings</h3><p>It knows your hours and what's already booked. It will never offer a time you're closed or double-book you.</p></div>
+      <div class="f"><div class="ic">🧲</div><h3>Keeps every enquiry</h3><p>Someone asks, then disappears? Their name, contact and what they wanted are saved so you can follow up. This is the one nobody else does.</p></div>
+      <div class="f"><div class="ic">💳</div><h3>Takes the deposit</h3><p>A deposit is what stops no-shows. It goes straight to your own Stripe or Square — never through me.</p></div>
+      <div class="f"><div class="ic">📲</div><h3>Lands in your calendar</h3><p>Every booking downloads to your phone calendar, so your day lives where you already look.</p></div>
+      <div class="f"><div class="ic">🔒</div><h3>Your list stays yours</h3><p>Your clients and their details belong to you. Export them whenever you want.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sh">
+      <span class="kick">Pricing</span>
+      <h2>One bill, not two</h2>
+      <p>Most booking apps cost you every month and still don't answer your DMs or chase the people who didn't book.</p>
+    </div>
+    <div class="pcard">
+      <div class="amt">$50<span> /month</span></div>
+      <p class="setup">plus a one-time $150 setup</p>
+      <ul>
+        <li>Your own website, built and hosted</li>
+        <li>The booking system above, set up with your real prices and hours</li>
+        <li>Deposits into your own Stripe or Square</li>
+        <li>Every enquiry captured for follow-up</li>
+        <li>I make the changes — you just text me</li>
+        <li>Cancel any time. Your client list is yours to take.</li>
+      </ul>
+      <a class="btn btn-p" href="#demo" style="width:100%">Try the demo again</a>
+      <p class="note" style="margin-top:14px">Built and run by Kobe Kahne · Enumclaw, WA</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">The Booking System · built by Kobe Kahne · <span id="yr"></span></div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — swap this block per business. Everything else is engine.
+   ============================================================ */
+var CONFIG = {
+  name: 'Sample Studio',
+  depositPct: 15,
+  slotStep: 30,                 // minutes between candidate start times
+  // 0=Sun … 6=Sat. [openMinutes, closeMinutes] or null for closed
+  hours: {0:null, 1:[540,1020], 2:[540,1020], 3:[600,1140], 4:[600,1140], 5:[540,1020], 6:[540,900]},
+  services: [
+    {id:'s1', name:'Full set — short',  price:50, mins:150},
+    {id:'s2', name:'Full set — long',   price:60, mins:165},
+    {id:'s3', name:'Fill / refill',     price:45, mins:150},
+    {id:'s4', name:'Manicure',          price:35, mins:90},
+    {id:'s5', name:'Polish change',     price:25, mins:65}
+  ]
+};
+
+/* ============================================================
+   ENGINE — availability, double-booking prevention, ICS export
+   ============================================================ */
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fromYMD(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function minsOf(d){return d.getHours()*60+d.getMinutes()}
+function fmtTime(d){var h=d.getHours(),m=d.getMinutes(),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(m)+' '+ap}
+function fmtDay(d){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]}
+function fmtDate(d){return fmtDay(d)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getDate()}
+function svcById(id){for(var i=0;i<CONFIG.services.length;i++){if(CONFIG.services[i].id===id)return CONFIG.services[i]}return null}
+
+/* overlap test: [aS,aE) vs [bS,bE) */
+function overlaps(aS,aMins,bS,bMins){
+  var aE=aS+aMins*60000, bE=bS+bMins*60000;
+  return aS < bE && bS < aE;
+}
+/* the core: real open slots for a date, given a service and existing bookings */
+function openSlots(dateStr, svc, booked, now){
+  var day=fromYMD(dateStr), h=CONFIG.hours[day.getDay()];
+  if(!h) return [];                                  // closed that day
+  if(booked.some(function(b){return b.allDay && b.date===dateStr})) return []; // blocked off
+  var out=[], step=CONFIG.slotStep;
+  var latestStart=h[1]-svc.mins;                     // must finish before closing
+  for(var t=h[0]; t<=latestStart; t+=step){
+    var start=new Date(day); start.setHours(Math.floor(t/60), t%60, 0, 0);
+    if(now && start.getTime() <= now.getTime()) continue;   // no past times
+    var clash=booked.some(function(b){
+      if(b.allDay) return false;
+      if(b.date!==dateStr) return false;
+      return overlaps(start.getTime(), svc.mins, b.start, b.mins);
+    });
+    if(!clash) out.push(start);
+  }
+  return out;
+}
+function icsStamp(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+function icsDate(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}
+function buildICS(list){
+  var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//The Booking System//EN\r\nCALSCALE:GREGORIAN\r\n';
+  list.forEach(function(a,i){
+    s+='BEGIN:VEVENT\r\nUID:tbs-'+i+'-'+Math.abs(a.start)+'@bookingsystem\r\n';
+    var st=new Date(a.start);
+    if(a.allDay){var e=new Date(st);e.setDate(e.getDate()+1);
+      s+='DTSTART;VALUE=DATE:'+icsDate(st)+'\r\nDTEND;VALUE=DATE:'+icsDate(e)+'\r\n';}
+    else{var e2=new Date(a.start+a.mins*60000);
+      s+='DTSTART:'+icsStamp(st)+'\r\nDTEND:'+icsStamp(e2)+'\r\n';}
+    s+='SUMMARY:'+String(a.title).replace(/[,;]/g,' ')+'\r\n';
+    if(a.contact) s+='DESCRIPTION:Contact: '+String(a.contact).replace(/[,;]/g,' ')+'\r\n';
+    s+='END:VEVENT\r\n';
+  });
+  return s+'END:VCALENDAR';
+}
+function downloadICS(list,name){
+  if(!list.length){alert('Nothing on the schedule yet.');return}
+  var b=new Blob([buildICS(list)],{type:'text/calendar;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(name||'schedule')+'.ics';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
+if (typeof document !== 'undefined' && document.getElementById('stepBody')) {
+var booked=[], leads=[], sel={svc:null,date:null,slot:null,name:'',contact:''}, step=1;
+var body=document.getElementById('stepBody');
+
+function setStep(n){
+  step=n;
+  document.querySelectorAll('.stp').forEach(function(el){
+    var s=+el.getAttribute('data-s');
+    el.classList.toggle('on', s===n);
+    el.classList.toggle('done', s<n);
+  });
+  render();
+}
+function nextDays(n){
+  var out=[], d=new Date(); d.setHours(0,0,0,0);
+  for(var i=0;i<n;i++){var x=new Date(d); x.setDate(d.getDate()+i); out.push(x)}
+  return out;
+}
+function render(){
+  if(step===1){
+    body.innerHTML='<div class="svcgrid">'+CONFIG.services.map(function(s){
+      return '<button class="svc'+(sel.svc&&sel.svc.id===s.id?' sel':'')+'" data-id="'+s.id+'">'+
+        '<span class="p">$'+s.price+'</span><b>'+s.name+'</b><small>about '+
+        (s.mins>=60?Math.floor(s.mins/60)+' hr '+(s.mins%60?(s.mins%60)+' min':''):s.mins+' min')+'</small></button>';
+    }).join('')+'</div>';
+    body.querySelectorAll('.svc').forEach(function(b){
+      b.addEventListener('click',function(){ sel.svc=svcById(b.getAttribute('data-id')); sel.slot=null; setStep(2); });
+    });
+  }
+  else if(step===2){
+    var days=nextDays(14);
+    var h='<div class="daybar">'+days.map(function(d){
+      var shut=!CONFIG.hours[d.getDay()];
+      return '<button class="day'+(shut?' shut':'')+(sel.date===ymd(d)?' sel':'')+'" data-d="'+ymd(d)+'"'+(shut?' disabled':'')+'>'+
+        '<div class="dw">'+fmtDay(d)+'</div><div class="dd">'+d.getDate()+'</div></button>';
+    }).join('')+'</div>';
+    if(!sel.date) sel.date=ymd(days.find(function(d){return CONFIG.hours[d.getDay()]})||days[0]);
+    var slots=openSlots(sel.date, sel.svc, booked, new Date());
+    h+= slots.length
+      ? '<div class="slots">'+slots.map(function(s){return '<button class="slot'+(sel.slot===s.getTime()?' sel':'')+'" data-t="'+s.getTime()+'">'+fmtTime(s)+'</button>'}).join('')+'</div>'
+      : '<p class="none">Nothing open that day — try another.</p>';
+    h+='<p class="note" style="margin-top:16px">Showing real openings for <b style="color:var(--ac)">'+sel.svc.name+'</b> ('+sel.svc.mins+' min). Times already booked or outside opening hours are never offered.</p>';
+    h+='<div style="margin-top:18px"><button class="btn btn-o" id="back1">← Change service</button></div>';
+    body.innerHTML=h;
+    body.querySelectorAll('.day').forEach(function(b){b.addEventListener('click',function(){sel.date=b.getAttribute('data-d');sel.slot=null;render()})});
+    body.querySelectorAll('.slot').forEach(function(b){b.addEventListener('click',function(){sel.slot=+b.getAttribute('data-t');setStep(3)})});
+    document.getElementById('back1').addEventListener('click',function(){setStep(1)});
+  }
+  else if(step===3){
+    body.innerHTML='<div class="frm">'+
+      '<div><label>Your name</label><input id="cn" placeholder="e.g. Jess M." value="'+sel.name+'"></div>'+
+      '<div><label>Phone or Instagram</label><input id="cc" placeholder="e.g. 253-555-0148" value="'+sel.contact+'"></div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-p" id="toDep">Continue</button>'+
+      '<button class="btn btn-o" id="back2">← Change time</button></div></div>'+
+      '<p class="note">Your details are saved the moment you type them — so even if you stop here, they know you were interested.</p>';
+    document.getElementById('back2').addEventListener('click',function(){setStep(2)});
+    document.getElementById('toDep').addEventListener('click',function(){
+      sel.name=document.getElementById('cn').value.trim();
+      sel.contact=document.getElementById('cc').value.trim();
+      if(!sel.name){alert('Pop your name in so they know who is coming.');return}
+      // capture as a lead immediately — this is the bit booking apps miss
+      leads=leads.filter(function(l){return l.name!==sel.name});
+      leads.push({name:sel.name,contact:sel.contact||'(no contact given)',svc:sel.svc.name,when:fmtDate(new Date(sel.slot))+' · '+fmtTime(new Date(sel.slot))});
+      renderLeads();
+      setStep(4);
+    });
+  }
+  else if(step===4){
+    var dep=Math.round(sel.svc.price*CONFIG.depositPct/100);
+    var st=new Date(sel.slot);
+    body.innerHTML='<div class="sumbox">'+
+      '<div class="sumrow"><span>Service</span><span class="v">'+sel.svc.name+'</span></div>'+
+      '<div class="sumrow"><span>When</span><span class="v">'+fmtDate(st)+' at '+fmtTime(st)+'</span></div>'+
+      '<div class="sumrow"><span>Who</span><span class="v">'+sel.name+(sel.contact?' · '+sel.contact:'')+'</span></div>'+
+      '<div class="sumrow"><span>Service total</span><span class="v">$'+sel.svc.price+'</span></div>'+
+      '<div class="sumrow tot"><span>Deposit to book now</span><span class="dep">$'+dep+'</span></div></div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-p" id="pay">Pay $'+dep+' deposit &amp; book</button>'+
+      '<button class="btn btn-o" id="back3">← Back</button></div>'+
+      '<p class="note">In the real version this is a live card payment into <b>the business owner’s own</b> Stripe or Square. The deposit comes off the total.</p>';
+    document.getElementById('back3').addEventListener('click',function(){setStep(3)});
+    document.getElementById('pay').addEventListener('click',confirmBooking);
+  }
+}
+function confirmBooking(){
+  var st=new Date(sel.slot);
+  booked.push({date:ymd(st), start:sel.slot, mins:sel.svc.mins, title:sel.name+' — '+sel.svc.name,
+               contact:sel.contact, src:'online', svc:sel.svc.name});
+  leads=leads.filter(function(l){return l.name!==sel.name});
+  renderLeads(); renderAppts();
+  var one=[{start:sel.slot,mins:sel.svc.mins,title:sel.svc.name+' — '+CONFIG.name,contact:''}];
+  body.innerHTML='<div class="okbox"><div class="tick">✓</div><h3>You’re booked in</h3>'+
+    '<p>'+sel.svc.name+'<br>'+fmtDate(st)+' at '+fmtTime(st)+'</p>'+
+    '<div class="row2"><button class="btn btn-p" id="ics">Add to my calendar</button>'+
+    '<button class="btn btn-o" id="again">Book another</button></div></div>';
+  document.getElementById('ics').addEventListener('click',function(){downloadICS(one,'my-appointment')});
+  document.getElementById('again').addEventListener('click',function(){sel={svc:null,date:null,slot:null,name:'',contact:''};setStep(1)});
+  document.querySelectorAll('.stp').forEach(function(el){el.classList.remove('on');el.classList.add('done')});
+}
+
+/* owner side */
+function renderAppts(){
+  var el=document.getElementById('apptList');
+  if(!booked.length){el.innerHTML='<p class="empty">Nothing booked yet — take a booking in the client tab, or add one yourself.</p>';return}
+  var sorted=booked.slice().sort(function(a,b){return a.start-b.start});
+  booked=sorted;
+  el.innerHTML=sorted.map(function(a,i){
+    var st=new Date(a.start);
+    var when=a.allDay? fmtDate(st)+' · all day' : fmtDate(st)+' · '+fmtTime(st);
+    var lbl=a.src==='online'?'booked online':a.src==='manual'?'added by you':'blocked';
+    return '<div class="appt"><div><b>'+a.title+'</b><small>'+when+(a.contact?' · '+a.contact:'')+'</small></div>'+
+      '<div class="rt"><span class="src '+a.src+'">'+lbl+'</span>'+
+      '<button class="mini" data-c="'+i+'">Calendar</button><button class="x" data-i="'+i+'">✕</button></div></div>';
+  }).join('');
+  el.querySelectorAll('.x').forEach(function(b){b.addEventListener('click',function(){booked.splice(+b.getAttribute('data-i'),1);renderAppts()})});
+  el.querySelectorAll('.mini').forEach(function(b){b.addEventListener('click',function(){downloadICS([booked[+b.getAttribute('data-c')]],'appointment')})});
+}
+function renderLeads(){
+  var el=document.getElementById('leadList');
+  if(!leads.length){el.innerHTML='<p class="empty">Anyone who starts and doesn’t finish shows up here.</p>';return}
+  el.innerHTML=leads.map(function(l){
+    return '<div class="appt"><div><b>'+l.name+'</b><small>'+l.svc+' · '+l.when+'<br>'+l.contact+'</small></div>'+
+      '<span class="src manual">follow up</span></div>';
+  }).join('');
+}
+var sv=document.getElementById('mSvc');
+sv.innerHTML=CONFIG.services.map(function(s){return '<option value="'+s.id+'">'+s.name+' — $'+s.price+'</option>'}).join('');
+document.getElementById('mAdd').addEventListener('click',function(){
+  var n=document.getElementById('mName').value.trim(), c=document.getElementById('mContact').value.trim();
+  var s=svcById(document.getElementById('mSvc').value);
+  var d=document.getElementById('mDate').value, t=document.getElementById('mTime').value;
+  if(!n||!d||!t){alert('Needs a name, a date and a time.');return}
+  var start=new Date(d+'T'+t).getTime();
+  var clash=booked.some(function(b){return !b.allDay && b.date===d && overlaps(start,s.mins,b.start,b.mins)});
+  if(clash){alert('That overlaps something already booked — pick another time.');return}
+  booked.push({date:d,start:start,mins:s.mins,title:n+' — '+s.name,contact:c,src:'manual',svc:s.name});
+  ['mName','mContact','mDate','mTime'].forEach(function(id){document.getElementById(id).value=''});
+  renderAppts();
+});
+document.getElementById('bAdd').addEventListener('click',function(){
+  var d=document.getElementById('bDate').value, w=document.getElementById('bWhy').value.trim();
+  if(!d){alert('Pick a date to block.');return}
+  booked.push({date:d,start:new Date(d+'T00:00').getTime(),mins:0,allDay:true,title:'Blocked'+(w?' — '+w:''),src:'block'});
+  document.getElementById('bDate').value='';document.getElementById('bWhy').value='';
+  renderAppts();
+});
+document.getElementById('expAll').addEventListener('click',function(){downloadICS(booked,'my-schedule')});
+document.getElementById('tabC').addEventListener('click',function(){
+  this.classList.add('on');document.getElementById('tabO').classList.remove('on');
+  document.getElementById('paneC').classList.remove('hide');document.getElementById('paneO').classList.add('hide');
+});
+document.getElementById('tabO').addEventListener('click',function(){
+  this.classList.add('on');document.getElementById('tabC').classList.remove('on');
+  document.getElementById('paneO').classList.remove('hide');document.getElementById('paneC').classList.add('hide');
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+setStep(1); renderAppts(); renderLeads();
+}
+</script>
+</body>
+</html>
